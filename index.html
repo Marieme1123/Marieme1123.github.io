@@ -241,7 +241,7 @@ const LINES={
 };
 const ST=[
   {l:'web',x:90,y:220,t:'React',lx:90,ly:254,a:'middle',d:'Interfaces web en React et Next.js, avec Tailwind CSS.',p:'rn'},
-  {l:'web',x:190,y:220,t:'React Native',lx:190,ly:254,a:'middle',d:'Deux applications mobiles avec Expo, Redux Toolkit et une API REST.',p:'rn'},
+  {l:'web',x:190,y:220,t:'React Native',lx:190,ly:254,a:'middle',d:'Quatre applications mobiles avec Expo : recettes, météo, employés et clone de YouTube.',p:'rn'},
   {l:'web',x:450,y:220,t:'Dar Leather',lx:450,ly:200,a:'middle',d:'Plateforme e-commerce web et mobile déployée pendant le projet, avec paiement Stripe et IA.',p:'dar'},
   {l:'web',x:560,y:220,t:'NestJS · API',lx:560,ly:254,a:'middle',d:'API REST sécurisée en NestJS : JWT, rôles, DTO validés et Swagger.',p:'dar'},
   {l:'data',x:320,y:60,t:'Agents IA · MCP',lx:336,ly:66,a:'start',d:'Agent Gemini qui utilise les outils d’un serveur MCP pour interroger une base de données en lecture seule.',p:'orc'},
@@ -275,10 +275,10 @@ const P=[
    desc:'Des manifestes YAML pour déployer, exposer, surveiller et sauvegarder des applications sur un cluster Kubernetes.',
    pts:['Deployment Ghost à 3 réplicas exposé par un Service NodePort','Pod multi-conteneurs WordPress + MySQL, mot de passe lu depuis un Secret','Sondes de santé liveness (TCP) et readiness (HTTP) sur podinfo','Sauvegarde MongoDB par Job puis CronJob (mongodump), archives horodatées sur un nœud ciblé par nodeSelector'],
    stack:['Kubernetes','kubectl','YAML','Docker','MongoDB','CronJob']},
-  {id:'rn',l:'web',kind:'Mobile · INSTA Paris, 2026',name:'Applications React Native',
-   desc:'Une liste de tâches puis une application de recettes connectée à une API.',
-   pts:['Maquette découpée en composants réutilisables','Migration vers Redux Toolkit sans toucher à l’interface','API Spoonacular via Hooks personnalisés, chargement infini','Navigation imbriquée et liste de courses partagée dans le store'],
-   stack:['React Native','Expo','Redux Toolkit','Axios','React Navigation']}
+  {id:'rn',l:'web',kind:'Mobile · INSTA Paris, 2026',name:'Applications React Native',link:'https://github.com/Marieme1123/react-native-projets',linkLabel:'Code sur GitHub',
+   desc:'Quatre applications mobiles Expo : recettes connectées à une API, météo géolocalisée, gestion d’employés et clone de YouTube.',
+   pts:['Recettes : API Spoonacular, Redux Toolkit, liste de courses partagée entre 4 écrans, navigation imbriquée','Météo : API OpenWeatherMap, géolocalisation avec expo-location, AsyncStorage, Expo Router','Employés : React Native Paper, Redux, photo avec expo-image-picker','Clone de YouTube : onglets, pile de navigation et lecture de vidéos en WebView','Clés d’API lues dans un fichier .env, jamais publiées'],
+   stack:['React Native','Expo','Redux Toolkit','Axios','React Navigation','Expo Router']}
 ];
 const SK={
   web:['JavaScript','TypeScript','React','Next.js','React Native (Expo)','Redux Toolkit','Node.js','NestJS','API REST','Swagger','Tailwind CSS','HTML/CSS'],
