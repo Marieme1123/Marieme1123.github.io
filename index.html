@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marième Mbaye Ndiaye</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE portfolio vivant et précis : on explore un parcours comme on lit un plan de métro
+   IDEA un plan de métro de nuit : 4 lignes (web & mobile, data & IA, cyber, réseaux) qui se croisent à la station « Marième »
+   PICTURE le plan interactif : rames qui circulent, lignes et stations cliquables qui filtrent les projets et ouvrent leur fiche
+   COLOUR bandeau nuit #0e1116, sections blanches ; rouge #e6261f, bleu #0a5cff, ambre #ffb400, vert #00a05a
+   TYPE Figtree 800 pour les titres, Figtree 400-600 pour le texte
+   LAYOUT laptop : texte + compteurs à gauche, plan + panneau d'info à droite ; phone : titre, plan, panneau, boutons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0e13);--ink:light-dark(#111418,#eef1f5);--soft:light-dark(#566070,#a4adba);--line:light-dark(#e2e5ea,#252b35);--card:light-dark(#f5f6f8,#141920);--night:#0e1116;--nink:#f2f4f7;--nsoft:#9aa4b2;--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,66px);font-weight:800}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}
+h3{font-size:20px;font-weight:800}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 24px;margin-bottom:28px}
+.head p{margin:0;color:var(--soft);max-width:34em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--night) 92%,transparent);backdrop-filter:blur(10px);color:var(--nink);border-bottom:1px solid #222a35}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.brand{font-weight:800;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:20px;height:20px;border-radius:50%;border:5px solid var(--nink)}
+.nav nav{display:flex;flex-wrap:wrap;gap:2px 6px}
+.nav nav a{text-decoration:none;color:var(--nsoft);font-weight:600;padding:8px 10px;border-radius:999px}
+.nav nav a:hover,.nav nav a.on{color:var(--nink);background:#1d242f}
+
+.hero{background:var(--night);color:var(--nink)}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,60px);align-items:center}
+.role{font-size:clamp(19px,2vw,24px);font-weight:600;margin:18px 0 12px;min-height:1.4em}
+.role b{color:var(--amber);font-weight:700}
+.lead{color:var(--nsoft);font-size:17px;max-width:32em;margin:0 0 22px}
+.avail{display:inline-flex;align-items:center;gap:10px;font-weight:600;border:1px solid #2a3340;background:#151b24;border-radius:999px;padding:8px 16px;margin-bottom:24px}
+.avail i{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 30%,transparent)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid currentColor;cursor:pointer;background:transparent;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--nink);color:var(--night);border-color:var(--nink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px;max-width:520px}
+.stat{border-top:3px solid #2a3340;padding-top:10px}
+.stat strong{display:block;font-size:clamp(28px,3vw,36px);font-weight:800;line-height:1.1;white-space:nowrap}
+.stat span{color:var(--nsoft);font-size:14px;line-height:1.35;display:block}
+
+.mapbox{position:relative}
+.map{width:100%;height:auto;display:block;touch-action:manipulation}
+.map text{font:700 15px Figtree,system-ui,sans-serif;fill:var(--nink);paint-order:stroke;stroke:var(--night);stroke-width:6px;pointer-events:none}
+.map .ln{fill:none;stroke-width:13;stroke-linecap:round;cursor:pointer;transition:opacity .25s,stroke-width .25s}
+.map .hit{fill:none;stroke:transparent;stroke-width:34;cursor:pointer}
+.map .st{fill:var(--night);stroke:var(--nink);stroke-width:3.5;cursor:pointer;transition:r .15s}
+.map g.s:hover .st,.map g.s.on .st{r:13;stroke-width:5}
+.map .hub{fill:var(--night);stroke:var(--nink);stroke-width:7}
+.map .train{pointer-events:none}
+.map.dim .ln:not(.on){opacity:.18}
+.map.dim g.s:not(.on){opacity:.35}
+.info{margin-top:14px;background:#151b24;border:1px solid #2a3340;border-radius:16px;padding:16px 18px;min-height:104px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
+.info .sw{width:14px;height:14px;border-radius:50%;margin-top:5px;grid-row:span 2}
+.info strong{font-size:17px}
+.info p{margin:0;color:var(--nsoft);font-size:15px}
+.info button{grid-column:2;justify-self:start;margin-top:6px;background:none;border:0;padding:6px 0;color:var(--nink);font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.key{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #2a3340;background:transparent;color:var(--nink);font-weight:600;font-size:14px;cursor:pointer}
+.key b{width:22px;height:7px;border-radius:4px}
+.key.on{background:#1d242f;border-color:#3a4554}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.fbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
+.fbtn b{width:10px;height:10px;border-radius:50%}
+.fbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.card{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:26px 24px 22px;display:flex;flex-direction:column;gap:12px;overflow:hidden;transition:transform .2s,box-shadow .2s,opacity .25s}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:var(--c)}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px -18px color-mix(in srgb,var(--c) 55%,transparent)}
+.card.hide{display:none}
+.card .tag{font-weight:600;font-size:14px;color:var(--soft)}
+.card p{margin:0;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px}
+.card .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto;padding-top:8px}
+.more{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.live{font-weight:700;color:var(--blue);text-decoration:none;padding:10px 4px}
+.live:hover{text-decoration:underline}
+.alt{background:var(--card)}
+.alt .card{background:var(--bg)}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tab{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
+.tab b{width:28px;height:8px;border-radius:4px}
+.tab[aria-selected=true]{border-color:var(--c);box-shadow:inset 0 -4px 0 var(--c)}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);border-left:10px solid var(--c)}
+.panel p{margin:8px 0 0;color:var(--soft)}
+.sk{display:flex;flex-wrap:wrap;gap:10px}
+.sk span{font-weight:600;padding:9px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);transition:transform .15s}
+.sk span:hover{transform:translateY(-2px);border-color:var(--c)}
+
+.time{position:relative;display:grid;gap:0}
+.step{display:grid;grid-template-columns:140px 32px minmax(0,1fr);gap:0 20px;padding-bottom:30px}
+.step .when{font-weight:800;text-align:right;white-space:nowrap}
+.step .rail{position:relative;display:flex;justify-content:center}
+.step .rail::before{content:"";position:absolute;top:4px;bottom:-34px;width:10px;background:var(--c);border-radius:5px}
+.step:last-child .rail::before{bottom:0}
+.step .rail i{position:relative;width:28px;height:28px;border-radius:50%;background:var(--bg);border:6px solid var(--ink)}
+.step .box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 20px;transition:border-color .2s}
+.step:hover .box{border-color:var(--c)}
+.step .org{font-weight:600;color:var(--soft);margin:4px 0 6px}
+.step p{margin:0;color:var(--soft)}
+
+.contact{background:var(--night);color:var(--nink)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+.contact .lead{margin-top:16px}
+.lines{display:grid;gap:12px}
+.cline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#151b24;border:1px solid #2a3340;border-radius:16px;padding:14px 18px}
+.cline small{display:block;color:var(--nsoft);font-size:13px}
+.cline strong{font-size:17px;overflow-wrap:anywhere}
+.copy{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--nink);background:transparent;color:var(--nink);font-weight:700;cursor:pointer}
+footer{background:var(--night);color:var(--nsoft);font-size:14px;padding:20px max(5vw,16px);border-top:1px solid #222a35}
+
+dialog{width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 48px);border:0;border-radius:22px;padding:0;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(8,10,14,.6);backdrop-filter:blur(3px)}
+.dtop{height:12px;background:var(--c)}
+.dbody{padding:24px clamp(20px,4vw,32px) 28px;display:grid;gap:14px}
+.dbody .tag{color:var(--soft);font-weight:600;font-size:14px}
+.dbody p{margin:0;color:var(--soft)}
+.dbody ul{margin:0;padding-left:20px}
+.dbody li{margin:6px 0}
+.close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);font-size:22px;cursor:pointer}
+
+@media(max-width:900px){.hgrid,.cgrid{grid-template-columns:minmax(0,1fr)}.panel{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.map text{font-size:20px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.step{grid-template-columns:28px minmax(0,1fr);gap:0 14px}.step .when{grid-column:2}.step .rail{grid-row:1/span 2;grid-column:1}.step .box{grid-column:2}.nav nav a{padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){.map .train{display:none}.btn,.card,.sk span{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>Marième Mbaye Ndiaye</a>
+    <nav aria-label="Sections" id="menu">
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap hgrid">
+    <div>
+      <h1>Marième Mbaye Ndiaye</h1>
+      <p class="role">Ingénieure logiciel · <b id="typed">Web &amp; mobile</b></p>
+      <p class="lead">Étudiante en Master 2 à l’INSTA Paris, je conçois des applications web et mobiles, des pipelines de données, des assistants RAG et des agents d’IA, avec une base solide en réseaux et en cybersécurité.</p>
+      <div class="avail"><i aria-hidden="true"></i>Disponible pour un stage de 6 mois dès janvier 2027</div>
+      <div class="btns">
+        <a class="btn main" href="#projets">Voir mes projets</a>
+        <a class="btn" href="#contact">Me contacter</a>
+        <a class="btn" href="https://github.com/Marieme1123" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong data-n="6">6</strong><span>projets présentés</span></div>
+        <div class="stat"><strong data-n="30" data-s="+">30+</strong><span>sites supervisés chez SONATEL</span></div>
+        <div class="stat"><strong data-n="60">60</strong><span>incidents traités par semaine</span></div>
+      </div>
+    </div>
+    <div class="mapbox">
+      <svg class="map" id="map" viewBox="0 0 640 440" role="img" aria-label="Plan interactif de mes compétences : quatre lignes qui se croisent"></svg>
+      <div class="info" id="info" aria-live="polite"></div>
+      <div class="keys" id="keys"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="projets">
+  <div class="wrap">
+    <div class="head">
+      <h2>Projets</h2>
+      <div class="filters" id="filters" role="group" aria-label="Filtrer les projets"></div>
+    </div>
+    <div class="grid" id="projects"></div>
+  </div>
+</section>
+
+<section class="band" id="competences">
+  <div class="wrap">
+    <div class="head"><h2>Compétences</h2><p>Choisissez une ligne pour voir les outils que j’utilise.</p></div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Domaines"></div>
+    <div class="panel" id="panel" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="band alt" id="parcours">
+  <div class="wrap">
+    <div class="head"><h2>Parcours</h2></div>
+    <div class="time" id="time"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <h2>Prochaine station : votre équipe ?</h2>
+      <p class="lead">Je recherche un stage de fin d’études de 6 mois en Île-de-France, à partir de janvier 2027, en développement, data &amp; IA ou cybersécurité. Écrivez-moi, je réponds rapidement.</p>
+    </div>
+    <div class="lines">
+      <div class="cline"><div><small>E-mail</small><strong>mariemembayen@gmail.com</strong></div><button class="copy" type="button" data-copy="mariemembayen@gmail.com" id="copy-mail">Copier</button></div>
+      <div class="cline"><div><small>Téléphone</small><strong>07 45 03 16 00</strong></div><button class="copy" type="button" data-copy="0745031600" id="copy-tel">Copier</button></div>
+      <div class="cline"><div><small>GitHub</small><strong>github.com/Marieme1123</strong></div><a class="copy" style="display:inline-flex;align-items:center;text-decoration:none" href="https://github.com/Marieme1123" target="_blank" rel="noopener">Ouvrir ↗</a></div>
+      <div class="cline"><div><small>Localisation</small><strong>Aubervilliers (93), mobile en Île-de-France</strong></div></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Marième Mbaye Ndiaye · Master 2 Directeur de Projet en Conception et Développement de Solutions Informatiques, INSTA Paris · Français courant, anglais B2</div></footer>
+
+<dialog id="dlg" aria-labelledby="dtitle">
+  <button class="close" type="button" id="dclose" aria-label="Fermer">×</button>
+  <div class="dtop" id="dtop"></div>
+  <div class="dbody" id="dbody"></div>
+</dialog>
+
+<script>
+{
+const LINES={
+  web:{n:'Web & mobile',c:'var(--red)',d:'M40 220 L600 220',txt:'Applications web et mobiles en TypeScript, React, React Native et NestJS.'},
+  data:{n:'Data & IA',c:'var(--blue)',d:'M320 34 L320 406',txt:'Pipelines de données, LLM, RAG, agents IA et tableaux de bord Power BI.'},
+  cyber:{n:'Cybersécurité',c:'var(--amber)',d:'M140 400 L500 40',txt:'Vulnérabilités, SIEM, IDS/IPS, pare-feu, IAM et sécurité applicative OWASP.'},
+  net:{n:'Réseaux & DevOps',c:'var(--green)',d:'M140 40 L500 400',txt:'TCP/IP, SD-WAN, supervision d’infrastructures en production, Docker et Kubernetes.'}
+};
+const ST=[
+  {l:'web',x:90,y:220,t:'React',lx:90,ly:254,a:'middle',d:'Interfaces web en React et Next.js, avec Tailwind CSS.',p:'rn'},
+  {l:'web',x:190,y:220,t:'React Native',lx:190,ly:254,a:'middle',d:'Deux applications mobiles avec Expo, Redux Toolkit et une API REST.',p:'rn'},
+  {l:'web',x:450,y:220,t:'Dar Leather',lx:450,ly:200,a:'middle',d:'Plateforme e-commerce web et mobile déployée pendant le projet, avec paiement Stripe et IA.',p:'dar'},
+  {l:'web',x:560,y:220,t:'NestJS · API',lx:560,ly:254,a:'middle',d:'API REST sécurisée en NestJS : JWT, rôles, DTO validés et Swagger.',p:'dar'},
+  {l:'data',x:320,y:60,t:'Agents IA · MCP',lx:336,ly:66,a:'start',d:'Agent Gemini qui utilise les outils d’un serveur MCP pour interroger une base de données en lecture seule.',p:'orc'},
+  {l:'data',x:320,y:130,t:'RAG',lx:336,ly:136,a:'start',d:'Assistant qui répond à partir des documents internes d’une entreprise, avec Llama 3.2 en local et ChromaDB.',p:'rag'},
+  {l:'data',x:320,y:320,t:'Power BI',lx:304,ly:326,a:'end',d:'Tableaux de bord et indicateurs pour aider à la décision.',p:null},
+  {l:'data',x:320,y:390,t:'Python · SQL',lx:336,ly:396,a:'start',d:'Analyses SQL de performance, de qualité des données et de conformité RGPD sur 10 000 clients.',p:'orc'},
+  {l:'cyber',x:180,y:360,t:'OWASP',lx:164,ly:366,a:'end',d:'Sécurité applicative : authentification, contrôle d’accès, secrets protégés.',p:'dar'},
+  {l:'cyber',x:440,y:100,t:'SIEM · IDS',lx:456,ly:106,a:'start',d:'Études comparatives : Wazuh, ELK, Snort, Suricata et IPS fondés sur l’IA.',p:'sec'},
+  {l:'net',x:240,y:140,t:'Kubernetes',lx:224,ly:146,a:'end',d:'Déploiement d’applications conteneurisées : Deployments, Services, sondes, Jobs et CronJobs.',p:'k8s'},
+  {l:'net',x:180,y:80,t:'TCP/IP',lx:164,ly:86,a:'end',d:'Licence Systèmes, Réseaux et Télécommunications.',p:null},
+  {l:'net',x:440,y:340,t:'SONATEL',lx:456,ly:346,a:'start',d:'Supervision de plus de 30 sites en production et environ 60 incidents par semaine.',p:null}
+];
+const P=[
+  {id:'orc',l:'data',kind:'Agent IA · Projet personnel, 2026',name:'Orchestra, agent IA connecté à un CRM via MCP',link:'https://github.com/Marieme1123/Orchestra',linkLabel:'Code sur GitHub',
+   desc:'Un agent qui répond en français aux questions d’une équipe marketing : le modèle Gemini choisit les outils à utiliser, interroge une base CRM en lecture seule et répond avec les vrais chiffres.',
+   pts:['Serveur MCP en Python exposant 5 outils : performance des campagnes, qualité des données, contrôle RGPD, acquisition, historique client','Boucle d’appel d’outils écrite à la main : le modèle décide, le programme exécute et renvoie les résultats','Base PostgreSQL (Neon) de 6 tables et 10 000 clients fictifs générés avec Faker, avec défauts volontaires à détecter','Fiabilité : température 0, relances avec délai croissant et modèle de secours si l’API est saturée','Sécurité : connexion en lecture seule, requêtes paramétrées, emails masqués, secrets hors de Git','Tests du serveur sans IA et documentation complète (README avec schéma d’architecture)'],
+   stack:['Python','MCP','Gemini API','PostgreSQL','Neon','Faker']},
+  {id:'dar',l:'web',kind:'Web, mobile & IA · PFE Master 1, 2026',name:'Dar Leather',
+   desc:'Plateforme e-commerce de maroquinerie, déployée en ligne pendant le projet et présentée en soutenance : un site web, une application mobile et une API unique qui centralise règles métier et sécurité.',
+   pts:['Catalogue bilingue FR/EN avec variantes, panier, commande, paiement Stripe et factures','API REST NestJS documentée (Swagger), authentification JWT et rôles','Module d’IA générative (Google Gemini) côté serveur, avec délai maximal, repli et journalisation','Intégration continue bloquante sur GitHub Actions : lint, build et tests Jest à chaque push','Modélisation Merise de 12 entités, base PostgreSQL gérée avec Prisma','Projet organisé en 6 phases et 3 sprints, avec suivi des risques'],
+   stack:['TypeScript','NestJS','React','React Native','PostgreSQL','Prisma','Stripe','Gemini']},
+  {id:'rag',l:'data',kind:'Data & IA · INSTA Paris, 2026',name:'Assistant IA sur documentation interne',link:'https://github.com/Marieme1123/rag_altea',linkLabel:'Code sur GitHub',
+   desc:'Un assistant qui répond aux questions des salariés à partir des documents RH, IT et généraux d’une entreprise, en citant toujours le fichier et la page source.',
+   pts:['Pipeline en 8 étapes : collecte, nettoyage, découpage (500 caractères, chevauchement 50), embeddings, indexation, recherche, génération, évaluation','Recherche sémantique multilingue (MiniLM) dans une base vectorielle ChromaDB','Génération avec Llama 3.2 en local via Ollama (température 0) : aucun document ne quitte la machine','Phrase de repli quand l’information est absente, pour limiter les hallucinations','Évaluation sur 10 questions de référence et interface Streamlit avec filtre par service'],
+   stack:['Python','sentence-transformers','ChromaDB','Ollama','Llama 3.2','Streamlit']},
+  {id:'sec',l:'cyber',kind:'Cybersécurité · INSTA Paris, 2025',name:'Études en sécurité des SI',
+   desc:'Une série d’études comparatives et de simulations sur la protection des réseaux et des applications.',
+   pts:['IPS classiques (Snort, Suricata) face aux IPS fondés sur l’IA (Vectra, XDR)','Simulation d’attaques réseau et logicielles, méthodologies et mesures de protection','Scanners de vulnérabilités (Nessus, OpenVAS, Nexpose) et outils de sniffing','SIEM (Wazuh, ELK, OSSIM), pare-feu NGFW, WAF et outils IAM'],
+   stack:['Nessus','OpenVAS','Wireshark','Wazuh','ELK','Fortigate','Snort']},
+  {id:'k8s',l:'net',kind:'DevOps · INSTA Paris, 2026',name:'Déploiement d’applications sur Kubernetes',link:'https://github.com/Marieme1123/tp-kubernetes',linkLabel:'Code sur GitHub',
+   desc:'Des manifestes YAML pour déployer, exposer, surveiller et sauvegarder des applications sur un cluster Kubernetes.',
+   pts:['Deployment Ghost à 3 réplicas exposé par un Service NodePort','Pod multi-conteneurs WordPress + MySQL, mot de passe lu depuis un Secret','Sondes de santé liveness (TCP) et readiness (HTTP) sur podinfo','Sauvegarde MongoDB par Job puis CronJob (mongodump), archives horodatées sur un nœud ciblé par nodeSelector'],
+   stack:['Kubernetes','kubectl','YAML','Docker','MongoDB','CronJob']},
+  {id:'rn',l:'web',kind:'Mobile · INSTA Paris, 2026',name:'Applications React Native',
+   desc:'Une liste de tâches puis une application de recettes connectée à une API.',
+   pts:['Maquette découpée en composants réutilisables','Migration vers Redux Toolkit sans toucher à l’interface','API Spoonacular via Hooks personnalisés, chargement infini','Navigation imbriquée et liste de courses partagée dans le store'],
+   stack:['React Native','Expo','Redux Toolkit','Axios','React Navigation']}
+];
+const SK={
+  web:['JavaScript','TypeScript','React','Next.js','React Native (Expo)','Redux Toolkit','Node.js','NestJS','API REST','Swagger','Tailwind CSS','HTML/CSS'],
+  data:['Python','SQL','PostgreSQL','Prisma','Power BI','Excel','LLM (Gemini, Ollama)','Agents IA','MCP','Appel d’outils','RAG','LangChain','ChromaDB','Embeddings · similarité cosinus','Streamlit','Machine Learning (bases)'],
+  cyber:['Nessus','OpenVAS','Wireshark','SIEM (Wazuh, ELK)','IDS/IPS (Snort, Suricata)','Pare-feu NGFW','WAF','IAM','OWASP Top 10','JWT · bcrypt','ISO 27001 (sensibilisation)','NIS2'],
+  net:['TCP/IP','SD-WAN','Wi-Fi','Supervision','Gestion d’incidents','Git/GitHub','GitHub Actions','Docker','Kubernetes','Jest','Playwright','Jira · Agile/Scrum']
+};
+const STEPS=[
+  {l:'data',w:'2025 – 2027',h:'Master 2 Directeur de Projet en Conception et Développement de Solutions Informatiques',o:'INSTA Paris',p:'IA et Machine Learning, Big Data, Docker et Kubernetes, Python/Django, React avancé, analyse et conception, conduite de projet.'},
+  {l:'web',w:'2025 – 2026',h:'Responsable Informatique, Service Civique',o:'Association des Marocains en France, Seine-Saint-Denis',p:'Recueil des besoins, solutions adaptées, automatisation par scripts (Python, PowerShell), documentation et accompagnement des utilisateurs.'},
+  {l:'net',w:'2025',h:'Assistante Technique Digitale',o:'SONATEL (Groupe Orange), Dakar',p:'Supervision en temps réel de plus de 30 sites en production, environ 60 incidents par semaine, analyse des anomalies récurrentes.'},
+  {l:'cyber',w:'2020 – 2024',h:'Licence Systèmes, Réseaux et Télécommunications',o:'Université Alioune Diop de Bambey, Sénégal',p:'Réseaux, télécommunications, systèmes et premières bases de sécurité.'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* map */
+const map=$('map');
+map.innerHTML=Object.entries(LINES).map(([k,L])=>`<path class="hit" data-l="${k}" d="${L.d}"/><path class="ln" data-l="${k}" d="${L.d}" stroke="${L.c}"/>`).join('')
+ +Object.entries(LINES).map(([k,L],i)=>reduce?'':`<circle class="train" r="7" fill="#fff" stroke="${L.c}" stroke-width="4"><animateMotion dur="${7+i*1.3}s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear" path="${L.d}"/></circle>`).join('')
+ +ST.map((s,i)=>`<g class="s" data-i="${i}" tabindex="0" role="button" aria-label="${esc(s.t)}"><circle class="st" cx="${s.x}" cy="${s.y}" r="10"/><text x="${s.lx}" y="${s.ly}" text-anchor="${s.a}">${esc(s.t)}</text></g>`).join('')
+ +`<g class="s hubg" tabindex="0" role="button" aria-label="Marième"><circle class="hub" cx="320" cy="220" r="25"/></g><text x="282" y="194" text-anchor="end">Marième</text>`;
+
+const info=$('info');
+const showInfo=(color,title,text,pid)=>{
+  info.innerHTML=`<span class="sw" style="background:${color}"></span><strong>${esc(title)}</strong><p>${esc(text)}</p>${pid?`<button type="button" data-open="${pid}">Voir le projet</button>`:''}`;
+};
+const defaultInfo=()=>showInfo('var(--nink)','Bienvenue sur ma ligne','Survolez ou touchez une station pour découvrir mes projets, ou choisissez une ligne pour filtrer.',null);
+defaultInfo();
+
+const setLine=k=>{
+  map.classList.toggle('dim',!!k);
+  map.querySelectorAll('.ln').forEach(p=>p.classList.toggle('on',p.dataset.l===k));
+  map.querySelectorAll('g.s[data-i]').forEach(g=>g.classList.toggle('on',ST[g.dataset.i].l===k));
+  document.querySelectorAll('.key').forEach(b=>b.classList.toggle('on',b.dataset.l===k));
+};
+const pickStation=i=>{
+  const s=ST[i],L=LINES[s.l];
+  map.querySelectorAll('g.s').forEach(g=>g.classList.toggle('on',g.dataset.i==i));
+  showInfo(L.c,s.t+' · '+L.n,s.d,s.p);
+};
+map.addEventListener('mouseover',e=>{
+  const g=e.target.closest('g.s[data-i]');if(g){pickStation(+g.dataset.i);return}
+  const p=e.target.closest('[data-l]');if(p){setLine(p.dataset.l);const L=LINES[p.dataset.l];showInfo(L.c,'Ligne '+L.n,L.txt,null)}
+});
+map.addEventListener('mouseleave',()=>{setLine(null);map.querySelectorAll('g.s').forEach(g=>g.classList.remove('on'))});
+map.addEventListener('click',e=>{
+  const g=e.target.closest('g.s[data-i]');if(g){pickStation(+g.dataset.i);return}
+  if(e.target.closest('.hubg')){defaultInfo();setLine(null);return}
+  const p=e.target.closest('[data-l]');if(p){filter(p.dataset.l);location.hash='projets'}
+});
+map.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const g=e.target.closest('g.s[data-i]');if(g){e.preventDefault();pickStation(+g.dataset.i)}
+});
+map.addEventListener('focusin',e=>{const g=e.target.closest('g.s[data-i]');if(g)pickStation(+g.dataset.i)});
+info.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openP(b.dataset.open)});
+
+$('keys').innerHTML=Object.entries(LINES).map(([k,L])=>`<button class="key" type="button" data-l="${k}"><b style="background:${L.c}"></b>${esc(L.n)}</button>`).join('');
+$('keys').addEventListener('click',e=>{const b=e.target.closest('.key');if(!b)return;const on=b.classList.contains('on');setLine(on?null:b.dataset.l);const L=LINES[b.dataset.l];on?defaultInfo():showInfo(L.c,'Ligne '+L.n,L.txt,null)});
+
+/* typed role */
+const roles=['Web & mobile','Data & IA','Cybersécurité','Réseaux'];
+if(!reduce){let r=0;setInterval(()=>{r=(r+1)%roles.length;$('typed').textContent=roles[r]},2200)}
+
+/* counters */
+const io=new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting||reduce)return;io.unobserve(en.target);
+  const el=en.target,n=+el.dataset.n,s=el.dataset.s||'';let t0=null;
+  const tick=t=>{t0??=t;const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*k)+s;if(k<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+  setTimeout(()=>{el.textContent=n+s},1600);
+}));
+document.querySelectorAll('.stat strong').forEach(el=>io.observe(el));
+
+/* projects */
+$('projects').innerHTML=P.map(p=>`
+  <article class="card${p.id==='dar'?' big':''}" data-l="${p.l}" style="--c:${LINES[p.l].c}">
+    <div class="tag">${esc(p.kind)}</div>
+    <h3>${esc(p.name)}</h3>
+    <p>${esc(p.desc)}</p>
+    <div class="chips">${p.stack.slice(0,6).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+    <div class="row"><button class="more" type="button" data-open="${p.id}">Voir le détail</button>${p.link?`<a class="live" href="${p.link}" target="_blank" rel="noopener">${esc(p.linkLabel||'Site en ligne')} ↗</a>`:''}</div>
+  </article>`).join('');
+const F=[['all','Tous',null],...Object.entries(LINES).map(([k,L])=>[k,L.n,L.c])];
+$('filters').innerHTML=F.map(([k,n,c])=>`<button class="fbtn" type="button" data-f="${k}" aria-pressed="${k==='all'}">${c?`<b style="background:${c}"></b>`:''}${esc(n)}</button>`).join('');
+const filter=k=>{
+  document.querySelectorAll('.fbtn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===k||(k===null&&b.dataset.f==='all')));
+  let shown=0;
+  document.querySelectorAll('.card').forEach(c=>{const ok=!k||k==='all'||c.dataset.l===k;c.classList.toggle('hide',!ok);if(ok)shown++});
+  if(!shown){document.querySelectorAll('.card').forEach(c=>c.classList.remove('hide'));document.querySelector('.fbtn[data-f=all]').setAttribute('aria-pressed','true');document.querySelectorAll('.fbtn:not([data-f=all])').forEach(b=>b.setAttribute('aria-pressed','false'))}
+};
+$('filters').addEventListener('click',e=>{const b=e.target.closest('.fbtn');if(b)filter(b.dataset.f)});
+document.addEventListener('click',e=>{const b=e.target.closest('.card [data-open]');if(b)openP(b.dataset.open)});
+
+/* dialog */
+const dlg=$('dlg');
+const openP=id=>{
+  const p=P.find(x=>x.id===id);if(!p)return;
+  $('dtop').style.background=LINES[p.l].c;
+  $('dbody').innerHTML=`<div class="tag">${esc(p.kind)}</div><h2 id="dtitle">${esc(p.name)}</h2><p>${esc(p.desc)}</p>
+    <ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="chips">${p.stack.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+    ${p.link?`<a class="live" href="${p.link}" target="_blank" rel="noopener">Ouvrir ${esc(p.link.replace('https://',''))} ↗</a>`:''}`;
+  if(dlg.showModal){dlg.showModal()}else{dlg.setAttribute('open','')}
+};
+$('dclose').addEventListener('click',()=>dlg.close?dlg.close():dlg.removeAttribute('open'));
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* skills tabs */
+const tabs=$('tabs'),panel=$('panel');
+tabs.innerHTML=Object.entries(LINES).map(([k,L],i)=>`<button class="tab" type="button" role="tab" id="tab-${k}" data-k="${k}" aria-selected="${i===0}" style="--c:${L.c}"><b style="background:${L.c}"></b>${esc(L.n)}</button>`).join('');
+const showTab=k=>{
+  const L=LINES[k];
+  tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===k));
+  panel.style.setProperty('--c',L.c);
+  panel.setAttribute('aria-labelledby','tab-'+k);
+  panel.innerHTML=`<div><h3>${esc(L.n)}</h3><p>${esc(L.txt)}</p></div><div class="sk">${SK[k].map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
+};
+tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)showTab(t.dataset.k)});
+tabs.addEventListener('keydown',e=>{
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+  const ks=Object.keys(LINES),cur=ks.indexOf(tabs.querySelector('[aria-selected=true]').dataset.k);
+  const nx=ks[(cur+(e.key==='ArrowRight'?1:ks.length-1))%ks.length];showTab(nx);$('tab-'+nx).focus();
+});
+showTab('web');
+
+/* timeline */
+$('time').innerHTML=STEPS.map(s=>`<div class="step" style="--c:${LINES[s.l].c}"><div class="when">${esc(s.w)}</div><div class="rail"><i></i></div>
+  <div class="box"><h3>${esc(s.h)}</h3><div class="org">${esc(s.o)}</div><p>${esc(s.p)}</p></div></div>`).join('');
+
+/* active nav */
+const links=[...document.querySelectorAll('#menu a')];
+const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['projets','competences','parcours','contact'].forEach(id=>so.observe($(id)));
+
+/* copy */
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const old=b.textContent;
+  try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copié ✓'}catch(e){b.textContent='Sélectionnez le texte'}
+  setTimeout(()=>{b.textContent=old},1800);
+}));
+}
+</script>
+</body>
+</html>
